@@ -281,7 +281,7 @@ Follow "After every change" in `CLAUDE.md`: update STATUS, DECISIONS, ROADMAP an
 ARCHITECTURE as needed, update this file if the method changed, commit, push, and copy
 the changed docs to the Project.
 
-## 10. Landscape full-screen view and follow camera (built 2026-11-11, except 10.5 — brief ready)
+## 10. Landscape full-screen view and follow camera (built 2026-11-11, including 10.5)
 
 Designed with the user on 2026-11-11 and approved to build. The two open choices were approved
 at the proposed defaults (DECISIONS). Built as described below, including edge scenery (10.5)
@@ -317,12 +317,12 @@ does. Nothing in `src/sim/` changes, and the save format does not change.
   that is under the house today: need bars, traits, the why line (while `SHOW_WHY` is on), the
   log, the Household events, the full-screen button and the credits. Tap outside it to close.
 - **"While you were away"** shows as a card in the middle of the screen with a Close button.
-- **Auto-hide (default, OPEN):** after 5 seconds with no touch the buttons fade to faint; the clock
+- **Auto-hide (approved):** after 5 seconds with no touch the buttons fade to faint; the clock
   strip and minimap stay. Any tap brings them back.
 - **Full screen:** a button in the side panel calls the browser's full-screen request. On Android
   Chrome it then locks the screen sideways (`screen.orientation.lock('landscape')`, which only
   works in full screen). iPhone Safari does not allow full screen for pages, so a web app
-  manifest (`manifest.webmanifest`, `display: fullscreen`, `orientation: landscape`) lets
+  manifest (`manifest.webmanifest`, `display: fullscreen`, `orientation: any`, see DECISIONS) lets
   "Add to Home Screen" open the game like an app with no address bar. Free; no app store.
 
 ### 10.2 Follow camera
@@ -486,7 +486,7 @@ Phones are now used sideways (section 10), so floors go **side by side**, left t
 at least a square between them. New floors (loft, extension) go further right. Scenery is laid
 out around the ground floor only.
 
-### 10.6 Portrait (default, OPEN)
+### 10.6 Portrait (approved)
 Portrait keeps working (phone-first rule): the house fills the top of the screen and the side panel
 becomes a sheet sliding up from the bottom. A small hint, which can be closed, suggests turning
 the phone sideways.

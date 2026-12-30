@@ -5,7 +5,11 @@
 ## Current phase
 Phase 1 is complete: Sarah (Mum) has needs, picks what to do, walks the house, uses the furniture, runs her bath, has a personality that changes her choices, and the game is saved in the browser and caught up when reopened (step L0 of LIFE_SYSTEMS.md). L1 (calendar) is built. The landscape full-screen view and edge scenery are built. L2 (stock engine and household money), L3 (replay harness) and L4 (couplings, stress, sleep debt, interruptions) are built. L5 (beliefs and observations) is built. Next is L6 (obligations in the brain); it has no brief yet, so it needs one before any code.
 
-## Latest (2026-11-12) — L5 built (beliefs and observations)
+## Latest (2026-12-30) — docs brought up to date (no code change)
+- Checked the docs against the code on `main`; 156 tests pass. Fixed out-of-date lines in STATUS, ARCHITECTURE, SIMULATION, HOUSE_VIEW, DECISIONS and ROADMAP. Added `WORLD_PRINCIPLES.md` to the Project.
+- The `l1-calendar`, `landscape-view` and `phase-1-finish` branches hold nothing that is not on `main`. They are still on GitHub and can be deleted.
+
+## Earlier (2026-11-12) — L5 built (beliefs and observations)
 - **Built on the user's approval** ("Code l5", then "Yes sure.. Just use those": the six choices in LIFE_SYSTEMS 4e as written), following the brief in `docs/LIFE_SYSTEMS.md` 4e. New: `src/sim/beliefs.js`, `data/beliefs.json`, `tests/beliefs.test.js`. Changed: `data/actions.json` (`checkBank`, an anywhere action), `data/couplings.json` (`lowBalance` and `overdrawn` read the belief, with `ifNoBeliefs` for worlds without beliefs), `data/replay.json`, `src/sim/world.js` (`beliefs` input, worry score in `scoreAction`, anywhere actions, the check at the end of the action, hourly drift, `why.belief`), `src/sim/household.js` (noticed flows), `src/sim/wellbeing.js` (belief conditions), `src/sim/save.js` (save version 5, reads 1 to 5), `src/main.js`, `src/ui/panel.js` (belief line and why text), and the harness (`tools/replay/`: beliefs probe, three invariants, two warnings, the beliefs summary line).
 - **Opt-in:** `createWorld` takes `beliefs`. Without it there are no beliefs, the check scores 0 and is never chosen, and the couplings use their L4 conditions. Old tests pass unchanged, except the one edit the brief allows (`tests/world.test.js` skips anywhere actions in the furniture test).
 - **Tests:** 156 passing (136 before): `tests/beliefs.test.js` (18 tests) and 2 more in `tests/replay.test.js`.
@@ -160,7 +164,7 @@ Phase 1 is complete: Sarah (Mum) has needs, picks what to do, walks the house, u
 
 ## Known issues (added)
 - Sarah potters a lot between meals because nothing else needs doing yet (unchanged).
-- Saves are version 1. A save from a later, incompatible version is refused and a new game starts; the old save is overwritten when the new game first saves.
+- Saves are version 5 (versions 1 to 4 still load). A save from a later, incompatible version is refused and a new game starts; the old save is overwritten when the new game first saves.
 - The favicon 404 in the browser console is harmless (no icon file yet).
 
 ## Latest (2026-11-11, afternoon)
@@ -302,17 +306,16 @@ The user asked for the project to be read and the house view fixed. The view was
 - The sandbox can't reach github.io, so the live page is checked by the user, not by me.
 
 ## Next step
-1. User decides on the two L4 deviations above (low needs never seen hourly; the money couplings holding a few hours), and checks the stress row and the face on a real phone and in screenshots.
-2. User approves the L5 brief (LIFE_SYSTEMS 4e) and its choices, or changes them; then build it (any model can follow the brief).
-3. User checks the Household block on a real phone (sideways and upright).
-4. User checks the landscape view and the new street on a real phone; decide the portrait minimap overlap on "Show all" (DECISIONS, OPEN).
-5. Source the school term dates (needed before L6/L7).
-6. Record the exact Sierrassets licence wording in DECISIONS.md.
+1. Write the L6 brief (obligations in the brain) for the user to approve. No code before that.
+2. User decides on the open deviations: low needs never seen hourly (L4), and the money couplings holding a few hours (L4, L5).
+3. User checks on a real phone, sideways and upright: the landscape view and street, the Household block, the stress row and face. Decide the portrait minimap overlap on "Show all" (DECISIONS, OPEN).
+4. Source the school term dates (needed before L6/L7).
+5. Record the exact Sierrassets licence wording in DECISIONS.md.
 
 ## Known issues
 - **Opening minute bills (found while building L5):** a new game at 07:00 pays Oliver's club (£20) and the energy bill on its first minute, because both are due at 07:00 and the start does not skip them. Existing behaviour, not changed. Tests that need a quiet start begin at 08:00.
 - Calendar (L1/L3): a game year is 365 calendar days, so leap days are not counted. Ten game years run from 1 Mar 2026 to 26 Feb 2036 (DECISIONS 2026-11-11).
-- Money (L2): no transfers between accounts and no repayment of the overdraft from savings (both are behaviour, L5/L8). The family's surplus means the overdraft is not reached in normal play. Interest is on the easy-access rate only.
+- Money (L2): no transfers between accounts and no repayment of the overdraft from savings (both are behaviour, L8). The family's surplus means the overdraft is not reached in normal play. Interest is on the easy-access rate only.
 - Money is tuning in places (labelled in the data): the bill days and hours, the starting balances, the food and everyday figures (averages, and everyday is an understatement), the 1 March payment reading.
 - The family panel is cut off at its right edge in landscape at 844 × 390 in headless Chrome; the committed version does the same. Not caused by L2. Check on a real phone.
 - School events have no owner yet (L6/L7).

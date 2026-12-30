@@ -12,6 +12,7 @@
 simulator/
 ├── CLAUDE.md               working rules
 ├── index.html              the page (loads src/main.js as a module)
+├── manifest.webmanifest    lets "Add to Home Screen" open the game full screen
 ├── package.json            `npm test` runs node --test
 ├── .nojekyll               tells GitHub Pages to skip Jekyll (plain static site)
 ├── docs/                   project memory (see CLAUDE.md)
@@ -23,7 +24,7 @@ simulator/
 │   ├── make_extras.py      draws assets/extras/extras.png (Python + Pillow)
 │   ├── make_mum.py         builds assets/people/sarah.* from Eris Esra's 16x32 template (template not in repo)
 │   ├── replay.js           replay harness command line: `node tools/replay.js --seeds 20 --years 10` (writes replay-out/, ignored by git)
-│   └── replay/             replay harness (LIFE_SYSTEMS 15a): load.js (reads data/, the only file access), run.js (seeds, runMany), probes.js (money, calendar, needs, actions, log, wellbeing), checks.js (eleven invariants: seven for money and calendar, four for wellbeing), turning.js (turning points), summary.js (text summary)
+│   └── replay/             replay harness (LIFE_SYSTEMS 15a): load.js (reads data/, the only file access), run.js (seeds, runMany), probes.js (money, calendar, needs, actions, log, wellbeing, beliefs), checks.js (fourteen invariants: seven for money and calendar, four for wellbeing, three for beliefs), turning.js (turning points), summary.js (text summary)
 ├── data/
 │   ├── house.json          house: floors, rooms, doorways, fences, stairs, furniture
 │   ├── calendar.json       calendar start (1 Mar 2026) and dated rules: mortgage, pay, bills, savings interest, energy cap, Christmas
@@ -59,6 +60,8 @@ simulator/
 │   │   ├── raster.js       pixel-exact polygon fill, lines and sprite copying (no anti-aliasing)
 │   │   ├── pack.js         sprite pack: positions on the sheets, item-to-sprite map, room floor tiles, loader
 │   │   ├── people.js       where to draw each person and which frame: walk/idle/interact/sit/lie, facing, face from needs
+│   │   ├── follow.js       follow-camera maths: look-ahead, glide, edge clamp, zoom levels, minimap mapping (pure)
+│   │   ├── minimap.js      draws the minimap
 │   │   └── palette.js      fixed palette; only used to snap colours when the sprite pack is missing
 │   └── ui/
 │       ├── camera-controls.js   drag, two-finger, pinch, wheel; button actions
@@ -73,11 +76,12 @@ simulator/
     ├── wellbeing.test.js   stress setup and base, lags, money pushes, sleep debt, mood and penalty, interruptions, same seed, save v4 and v3, face
     ├── beliefs.test.js     beliefs setup, truth, noticed and unnoticed money, the check, drift, anywhere action, couplings read beliefs, worry score, why trace, save v5 and v4
     ├── render.test.js      scene contents, plan camera, sprite maps, furniture layout, walking routes
+    ├── follow.test.js      follow camera and minimap maths
     ├── palette.test.js     palette snapping
     ├── raster.test.js      pixel-exact fills and lines
     └── replay.test.js      replay harness: same seed, read only, invariants fail when they should, turning points, two years, command line
 ```
-Planned, not built yet (details and order in `docs/LIFE_SYSTEMS.md`): `src/sim/random.js` (random helpers), the labour ledger and bargaining (L8), `firms.js` (positions, firms, labour market), `places.js` (places, contacts, encounters), `economy.js`, `institutions.js`, `holidays.js`, `health.js`, `life.js`, `weather.js`, `commentary.js`, `src/save/store.js`, and `tools/replay.js` (headless multi-seed replay). Data to come: `couplings.json`, `obligations.json`, `labour.json`, `agecurves.json`, `lifecourse.json`, `firms.json`, `positions.json`, `places.json`, `economy.json`, `institutions.json`, `holidays.json`, `text/*.json`. Also `manifest.json` and `sw.js` for offline use.
+Planned, not built yet (details and order in `docs/LIFE_SYSTEMS.md`): `src/sim/random.js` (random helpers), the labour ledger and bargaining (L8), `firms.js` (positions, firms, labour market), `places.js` (places, contacts, encounters), `economy.js`, `institutions.js`, `holidays.js`, `health.js`, `life.js`, `weather.js`, `commentary.js`. Data to come: `obligations.json`, `labour.json`, `agecurves.json`, `lifecourse.json`, `firms.json`, `positions.json`, `places.json`, `economy.json`, `institutions.json`, `holidays.json`, `text/*.json`. Also `sw.js` for offline use.
 
 ## The tick
 - The sim steps in fixed game minutes: `step(world)` in `src/sim/world.js` is one game minute.
@@ -98,7 +102,7 @@ Planned, not built yet (details and order in `docs/LIFE_SYSTEMS.md`): `src/sim/r
 
 ## The house view
 (Step-by-step method, rules and checks: `docs/HOUSE_VIEW.md`.)
-- The view is straight down. The front of the house (y = 0, where the front door is) is at the top of the screen and the garden is at the bottom, and y grows down the screen. The default view shows the whole house on one screen, with the first floor placed above the ground floor and garden; buttons show one floor at a time.
+- The view is straight down. The front of the house (y = 0, where the front door is) is at the top of the screen and the garden is at the bottom, and y grows down the screen. The world the camera moves over holds the whole house, with the first floor placed to the right of the ground floor and garden; `?view=` opens one floor (see Landscape view below).
 - `scene.js` builds the edge scenery first (`house.json` `scenery`, drawn only, kind `scenery`), then boxes for the chosen floor: one per floor square, walls from room edges with doorways cut out (outside walls marked `outer`), windows on outside walls, a `face` box one square tall above the front wall (with its windows and the front door), and furniture straight from `data/house.json`.
 - `camera.js` turns a grid position into art pixels. One grid square is always 16 art pixels (`UNIT_PX`), the size the sprite pack is drawn at, so sprites are never stretched.
 - `house.js` draws in this order: edge scenery first (road, pavement, grass, roof, all from the extras sheet), then floor squares (pack tiles repeated, or a plain colour), flat items (rugs built from a 9-piece template, tiled paths, the stairwell), then the front wall face, walls, windows, fences and furniture sorted from the top of the screen down, so lower things overlap those behind. Walls, windows and fences use the pack's colours (white walls with a dark grey edge, wooden fence with posts). Doors are not drawn; a doorway is a gap in the wall.

@@ -65,7 +65,7 @@ Design agreed 2026-11-11: `docs/HOUSE_VIEW.md` section 10. Built 2026-11-11 afte
 - [ ] Weather + seasons (affects mood, plans, bills)
 - [ ] Economy: prices, pay rises, job loss, recession/boom, energy price cap changes
 - [ ] Random life events (illness, promotion, broken boiler, birthday)
-- [ ] "While you were away" catch-up summary
+- [x] "While you were away" catch-up summary (built in Phase 1 with save/load)
 
 ## Phase 5 — Lives over time
 - [ ] L14 Children's slow outcomes, life gates, relative timing, cohort scarring

@@ -60,13 +60,12 @@ Newest at the bottom. Format: date — decision — why.
 ## OPEN
 - 2026-11-11 — (Settled: the calendar mapping was approved and L1 is built; see the entry near the bottom.)
 - Which holidays and festivals the family keeps, and who the off-screen relatives are (grandparents etc.). Needed for L13 and L15. Ask the user.
-- Figures still to source before L2/L9/L15: broadband, phones, food, transport, Birmingham school term dates, council tax instalments, ONS life tables edition.
+- Figures still to source before L6/L15: Birmingham school term dates, ONS life tables edition. (Broadband, phones, food and council tax were done in L2; see FAMILY.md.)
 - The "Pixelart Study - Expression Sheets" zip has no licence text. Not used, so nothing to settle unless it is used later.
 - 2026-11-10 — The user confirmed the Sierrassets pack images may be committed and distributed, and asked for them to go in the repo. Their git-ignore rule was removed; the two sheets are committed in `assets/furniture-pack/`. — User choice. The zip has no licence text, so this rests on the user's statement; the exact source wording is not yet recorded.
 - The pack's readme begins "Thanks for buying the Sierrassets Interior/ Furniture asset pack", so it is a paid pack; paid packs usually do not allow the files to be shared publicly. The sheets are in the public repo because the user said distribution is allowed. Worth checking the seller's page.
 - Sierrassets pack licence wording: still to record. The user's statement is the only record so far. Ask the user for the exact text from the source page, and file it here. — Keeps the record checkable.
 - Cryovex pack licence (superseded: Cryovex is no longer used): the page says the asset may not be redistributed, even if modified. The house is on a public GitHub Pages site, so the pack's image files cannot go in the repo as they are. Options: get written permission from Cryovex, use our own art, or find a pack that allows redistribution (CC0 or CC BY). Decide before any pack art is committed.
-- Bill figures not yet covered: broadband, phone, car or transport, food and general spending. Need checked sources before they go in `data/`.
 - Always-on option. Not possible on GitHub Pages alone (it only serves files). If wanted later: a free cloud service or the Chromebox. Catch-up mode covers the main need for now.
 - Hand-drawn pixel sprites, four angles each, replacing the block shapes one item at a time. Plan: sofa, bed and table first. Approved 2026-11-09. (Partly superseded: the pack covers most furniture; our own extras sheet covers the rest.)
 

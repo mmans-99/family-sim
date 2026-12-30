@@ -19,7 +19,7 @@ Data: `data/needs.json`, `data/actions.json`, `data/people.json`, `stairs` in `d
   `offHours` outside its hours, minus 0.15 per square of walking to the nearest usable
   piece. Keep actions scoring at least 1, take the best 3 and pick one weighted by
   score². If nothing qualifies, walk to a random square and potter about for 5–15 minutes.
-  Actions are not interrupted once started.
+  An action is only interrupted when a need falls under 10 (L4, below).
 - **Running the bath:** an action with `prelude` (the bath, `data/actions.json`) first does the prelude action at the same furniture (6 minutes standing at the bath, the tap running), then the action itself. The prelude is never chosen on its own (it has no score).
 - **Personality:** five traits 0 to 10 (`personality` in `data/people.json`: `"random"` rolls them from the seed, or give numbers). An action's `likes` (weights) multiply its score by `traitFit`: 1 + Σ weight × (trait − 5) / 5, never below 0.2. Used so far: tidy (laundry, washing up), active (garden +, nap −), outgoing (garden). Kind and anxious have no effect until Phase 2 and the emotions work.
 - **Walking:** shortest route over the walking map, 8 squares per game minute. The map
@@ -28,7 +28,7 @@ Data: `data/needs.json`, `data/actions.json`, `data/people.json`, `stairs` in `d
   landing square above its top step, never over the banister. Furniture is used from a
   free square beside it in the same room.
 - **Dated events:** each game day, `queueDay` queues the rules that fall in it (`src/sim/calendar.js`); `fireDue` fires each at its hour. A rule with money flows (`data/flows.json`) runs them and logs what was paid; any other rule writes its label. Nothing owns the school events yet (L6/L7).
-- **Money (L2, as built):** `src/sim/stocks.js` holds the balances (`world.stocks`) and changes them only through `change()`. Money out below £0 spills into the overdraft, which stops at its limit (the rest is not paid and the log says so). Money in repays the overdraft first. Every change writes a ledger entry with its reason. `src/sim/household.js` works out Tom's take-home pay from the 2026/27 rules, the mortgage repayment (interest on the balance, the rest is capital), the weekly food and everyday spend (booked at 10:00 on each game day, for the calendar days it covers) and the savings interest. The panel's Household block shows the balances and the next money event. Nothing in the money changes what the family does yet: they do not react to bills (L4 and L8).
+- **Money (L2, as built):** `src/sim/stocks.js` holds the balances (`world.stocks`) and changes them only through `change()`. Money out below £0 spills into the overdraft, which stops at its limit (the rest is not paid and the log says so). Money in repays the overdraft first. Every change writes a ledger entry with its reason. `src/sim/household.js` works out Tom's take-home pay from the 2026/27 rules, the mortgage repayment (interest on the balance, the rest is capital), the weekly food and everyday spend (booked at 10:00 on each game day, for the calendar days it covers) and the savings interest. The panel's Household block shows the balances and the next money event. Money affects stress (L4) and how often Sarah checks the bank app (L5); spending does not change yet (L8).
 - **Log:** each decision adds a line (`world.log`, last 50), shown in the status panel.
 - **Why trace:** every decision also stores a `why` (on the log line and as `person.why`):
   the chosen action, the reason (`need`, or nothing scored high enough and she wanders), the
